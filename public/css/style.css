@@ -1,0 +1,225 @@
+/* ==========================================================================
+   تعریف متغیرها و رنگ‌های مدرن
+   ========================================================================== */
+:root {
+  --primary: #4f46e5;          /* آبی نیلی اصلی */
+  --primary-light: #eef2ff;    /* پس‌زمینه کارت‌های وضعیت */
+  --primary-hover: #4338ca;
+  --success: #10b981;          /* سبز زمردی برای شروع */
+  --success-hover: #059669;
+  --danger: #f43f5e;           /* قرمز رز برای اتمام */
+  --danger-hover: #e11d48;
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* گرادینت ملایم پس‌زمینه */
+  --card-bg: rgba(255, 255, 255, 0.92); /* حالت شیشه‌ای نیمه شفاف */
+  --text-main: #1e293b;        /* رنگ متن تیره اصلی */
+  --text-muted: #64748b;       /* رنگ متن فرعی */
+  --border-color: #e2e8f0;
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* ==========================================================================
+   تنظیمات پایه و راست‌چین
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* انیمیشن نرم برای تمامی تغییرات تغییر وضعیت‌ها */
+}
+
+body {
+  direction: rtl;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   کارت اصلی (Container) با افکت شیشه‌ای مدرن
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px); /* تار کردن پشت کارت */
+  padding: 40px 32px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-lg);
+  animation: cardAppear 0.5s ease-out;
+}
+
+/* انیمیشن روان برای ورود کارت‌ها */
+@keyframes cardAppear {
+  from { opacity: 0; transform: scale(0.96) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* حالت ریسپانسیو دسکتاپ برای داشبورد بزرگتر */
+@media (min-width: 768px) {
+  .container.dashboard {
+    max-width: 680px;
+    padding: 45px;
+  }
+}
+
+/* ==========================================================================
+   المان‌های متنی و فرم‌ها
+   ========================================================================== */
+h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 28px;
+  text-align: center;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--text-main);
+  outline: none;
+}
+
+input:focus {
+  background-color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); /* هاله نوری دور اینپوت فعال */
+}
+
+/* ==========================================================================
+   دکمه‌ها با انیمیشن Micro-interaction
+   ========================================================================== */
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px); /* حرکت جزیی به بالا موقع هاور */
+  box-shadow: 0 8px 15px rgba(79, 70, 229, 0.2);
+}
+
+button:active {
+  transform: translateY(0); /* بازگشت به جای اول موقع کلیک */
+}
+
+.toggle-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.toggle-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   کارت اطلاعات بیمار (Dashboard)
+   ========================================================================== */
+.patient-info-card {
+  background: var(--primary-light);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+  border-right: 5px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.patient-info-card h4 {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.patient-info-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   باکس نئومورفیسم تایمر مراقبت
+   ========================================================================== */
+.timer-box {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.timer-box h3 {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.timer-display {
+  font-size: 46px; /* بزرگ و خوانا */
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; /* جلوگیری از تکان خوردن اعداد تایمر */
+  margin: 20px 0 24px 0;
+  color: #0f172a;
+  letter-spacing: 1px;
+}
+
+/* دکمه‌های اختصاصی شروع و پایان شیفت */
+.btn-start {
+  background-color: var(--success);
+}
+.btn-start:hover {
+  background-color: var(--success-hover);
+  box-shadow: 0 8px 15px rgba(16, 185, 129, 0.2);
+}
+
+.btn-stop {
+  background-color: var(--danger);
+}
+.btn-stop:hover {
+  background-color: var(--danger-hover);
+  box-shadow: 0 8px 15px rgba(244, 63, 94, 0.2);
+}
